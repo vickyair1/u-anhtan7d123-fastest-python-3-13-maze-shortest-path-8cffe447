@@ -411,6 +411,13 @@ def solve(m):
     if n < 2500 or rows <= 2 or cols <= 2:
         return _uni(m, s, sp, ep)
     density = m.count(35) / n
+    if density == 0:
+        # No walls at all: a monotone row/column walk always reaches E,
+        # so the shortest path is exactly the Manhattan distance.  This
+        # skips ~diameter bit-set levels on large open grids.
+        sr, sc = divmod(sp, s)
+        er, ec = divmod(ep, s)
+        return abs(sr - er) + abs(sc - ec)
     if 0.36 < density < 0.64 and rows >= 20 and cols >= 20:
         ans = _room(m, m.split(b"\n"), sp, ep)
         if ans is not None:
